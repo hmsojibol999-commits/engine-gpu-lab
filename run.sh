@@ -45,7 +45,7 @@ fi
 
 step "Render"
 if [ "$TEST" = 1 ]; then export FPS=2 SCALE=25 SAMPLES=8; fi
-export FPS="${FPS:-24}" SCALE="${SCALE:-100}" SAMPLES="${SAMPLES:-96}"
+export FPS="${FPS:-24}" SCALE="${SCALE:-100}" SAMPLES="${SAMPLES:-64}"
 # frames from an older voice or other settings must not be reused
 SIG=$(cat "$W/timeline.json" "$HERE/scene.py" <(echo "$FPS $SCALE $SAMPLES") | sha256sum | cut -c1-12)
 F="$W/frames-$SIG"; mkdir -p "$F"

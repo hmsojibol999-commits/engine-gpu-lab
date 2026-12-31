@@ -275,7 +275,7 @@ if not kind and os.environ.get('ALLOW_CPU') != '1':
 S.cycles.device = 'GPU' if kind else 'CPU'
 print('DEVICE', kind or 'CPU', flush=True)
 S.cycles.samples = SAMPLES; S.cycles.use_adaptive_sampling = True; S.cycles.adaptive_threshold = 0.015
-S.cycles.use_denoising = True; S.cycles.denoiser = 'OPENIMAGEDENOISE'
+S.cycles.use_denoising = True; S.cycles.denoiser = 'OPTIX' if kind == 'OPTIX' else 'OPENIMAGEDENOISE'
 S.cycles.seed = 3
 S.render.resolution_x, S.render.resolution_y, S.render.resolution_percentage = 1080, 1920, SCALE
 S.render.use_motion_blur = False
