@@ -13,6 +13,8 @@ LINES = [
     ('exhaust', 'Exhaust. The burnt gas is pushed out.', 'GAS OUT'),
 ]
 tts = MingTTS('inclusionAI/Ming-3.0-tts-0.5B', device=device, text_normalization=False)
+# parts of the checkpoint load as bfloat16 while the speaker input is float32 (seen on CPU)
+tts.model.float()
 sr = tts.sample_rate
 parts, segs, caps, t = [], [], [], 0.0
 for stroke, text, cap in LINES:
