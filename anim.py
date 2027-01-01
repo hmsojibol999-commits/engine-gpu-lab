@@ -11,17 +11,18 @@ FPS = 24
 TL = json.load(open(os.path.join(assets,'timeline.json')))
 TOTAL = int(TL[-1]['end']*FPS)
 
-# GPU
-prefs = bpy.context.preferences.addons['cycles'].preferences
-for kind in ('OPTIX','CUDA'):
-    try:
-        prefs.compute_device_type = kind; prefs.get_devices()
-    except Exception:
-        continue
-    if any(d.type == kind for d in prefs.devices): break
-for d in prefs.devices: d.use = d.type == prefs.compute_device_type
-assert any(d.use for d in prefs.devices), 'no GPU device'
-S.cycles.device = 'GPU'; S.cycles.denoising_use_gpu = True; S.render.use_persistent_data = True
+S.render.use_persistent_data = True
+if not os.environ.get('CPU'):
+    prefs = bpy.context.preferences.addons['cycles'].preferences
+    for kind in ('OPTIX','CUDA'):
+        try:
+            prefs.compute_device_type = kind; prefs.get_devices()
+        except Exception:
+            continue
+        if any(d.type == kind for d in prefs.devices): break
+    for d in prefs.devices: d.use = d.type == prefs.compute_device_type
+    assert any(d.use for d in prefs.devices), 'no GPU device'
+    S.cycles.device = 'GPU'; S.cycles.denoising_use_gpu = True
 
 # remove still airflow, add moving pulses
 for o in list(S.collection.objects):
