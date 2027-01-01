@@ -14,10 +14,10 @@ pip install -q 'kokoro>=0.9.4' soundfile
 python voice.py $T
 
 echo '== preview + speed test =='
-$B -b --factory-startup --python-exit-code 1 -P anim.py -- $W/preview $T/a preview 0 1 | grep -E 'PREVIEW|SETTINGS|Error|Traceback|line [0-9]+'
+N=$(nvidia-smi -L | wc -l)
+CUDA_VISIBLE_DEVICES=0 $B -b --factory-startup --python-exit-code 1 -P anim.py -- $W/preview $T/a preview 0 $N | grep -E 'PREVIEW|SETTINGS|Error|Traceback|line [0-9]+'
 
 echo '== full render =='
-N=$(nvidia-smi -L | wc -l)
 pids=()
 for ((i=0;i<N;i++)); do
   CUDA_VISIBLE_DEVICES=$i $B -b --factory-startup --python-exit-code 1 -P anim.py -- $W/frames $T/a full $i $N | grep --line-buffered -E 'FRAME|Error|Traceback|line [0-9]+' &

@@ -102,7 +102,7 @@ if mode == 'preview':
     marks = [int((s['start']+s['end'])/2*FPS) for s in TL]
     times = [render(marks[k], 'p%d.jpg' % k) for k in (0, 2, 6, 9)]
     per = sum(times[1:])/3
-    hours = per*TOTAL/max(1, len([d for d in prefs.devices if d.use]))/3600
+    hours = per*TOTAL/wn/3600
     choice = (48,1080,1920)
     if hours > 8: choice = (24,1080,1920)
     if hours > 16: choice = (24,720,1280)
